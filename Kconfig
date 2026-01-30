@@ -9,6 +9,12 @@ choice LMIC_DEFAULT_FREQ_BAND
 	config LMIC_FREQ_USE_US_915
 		bool "915 MHz US"
 
+	config LMIC_FREQ_USE_IN_433
+		bool "433 MHz IN"
+
+	config LMIC_FREQ_USE_IN_865
+		bool "865 MHz IN"
+
 endchoice
 
 choice LMIC_SX_CHIP
@@ -31,6 +37,8 @@ choice LMIC_SPI
 	config LMIC_SPI_VSPI
 		bool "VSPI"
 
+	config LMIC_SPI_ESP32c6
+		bool "SPI2"
 endchoice
 
 config LMIC_DEBUG_LEVEL
