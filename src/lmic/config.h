@@ -14,6 +14,14 @@
 #ifdef CONFIG_LMIC_FREQ_USE_US_915
 #define CFG_us915 1
 #endif
+
+#ifdef CONFIG_LMIC_FREQ_USE_IN_433
+#define CFG_in433 1
+#endif
+
+#ifdef CONFIG_LMIC_FREQ_USE_IN_865
+#define CFG_in865 1
+#endif
 // This is the SX1272/SX1273 radio, which is also used on the HopeRF
 // RFM92 boards.
 #ifdef CONFIG_LMIC_USE_SX1272
@@ -38,6 +46,9 @@
 #define LMIC_SPI VSPI_HOST
 #endif
 
+#ifdef CONFIG_LMIC_SPI_ESP32c6
+#define LMIC_SPI SPI2_HOST
+#endif
 // Set this to 1 to enable some basic debug output (using printf) about
 // RF settings used during transmission and reception. Set to 2 to
 // enable more verbose output. Make sure that printf is actually

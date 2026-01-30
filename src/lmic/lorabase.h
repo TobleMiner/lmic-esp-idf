@@ -148,6 +148,78 @@ enum {
     LEN_BCN          = 19
 };
 
+#elif defined(CFG_in433)
+
+enum _dr_in433_t { DR_SF12=0, DR_SF11, DR_SF10, DR_SF9, DR_SF8, DR_SF7, DR_NONE };
+enum { DR_DFLTMIN = DR_SF7 };
+enum { DR_PAGE = DR_PAGE_EU868 };  // same DR table as EU868
+
+// Example channels for in433 (official: 433.175, 433.375, 433.575 MHz, but you can adjust for 425-433 range)
+enum { IN433_F1 = 433175000,   // SF7-12
+       IN433_F2 = 433375000,   // SF7-12
+       IN433_F3 = 433575000,   // SF7-12
+       IN433_RX2 = 434665000 };
+
+enum { IN433_FREQ_MIN = 433000000,
+       IN433_FREQ_MAX = 435000000 };
+
+enum { CHNL_PING         = 0 };
+enum { FREQ_PING         = IN433_RX2 };
+enum { DR_PING           = DR_SF10 };
+enum { CHNL_DNW2         = 0 };
+enum { FREQ_DNW2         = IN433_RX2 };
+enum { DR_DNW2           = DR_SF10 };
+enum { CHNL_BCN          = 0 };
+enum { DR_BCN            = DR_SF9 };
+enum { AIRTIME_BCN       = 144384 };  // same as EU
+
+// Beacon same as EU/IN
+enum {
+    OFF_BCN_NETID    = 0,
+    OFF_BCN_TIME     = 3,
+    OFF_BCN_CRC1     = 7,
+    OFF_BCN_INFO     = 8,
+    OFF_BCN_LAT      = 9,
+    OFF_BCN_LON      = 12,
+    OFF_BCN_CRC2     = 15,
+    LEN_BCN          = 17
+};
+
+#elif defined(CFG_in865)  // India IN865-867 MHz (official for India, fixed 3 uplink channels)
+
+enum _dr_in865_t { DR_SF12=0, DR_SF11, DR_SF10, DR_SF9, DR_SF8, DR_SF7, DR_NONE };
+enum { DR_DFLTMIN = DR_SF7 };
+enum { DR_PAGE = DR_PAGE_EU868 };  // same as EU868
+
+enum { IN865_F1 = 865062500,   // SF7-12
+       IN865_F2 = 865402500,   // SF7-12
+       IN865_F3 = 865985000,   // SF7-12
+       IN865_RX2 = 866550000 };  // RX2 fixed freq, default SF10BW125
+
+enum { IN865_FREQ_MIN = 865000000,
+       IN865_FREQ_MAX = 867000000 };
+
+enum { CHNL_PING         = 0 };
+enum { FREQ_PING         = IN865_RX2 };
+enum { DR_PING           = DR_SF10 };
+enum { CHNL_DNW2         = 0 };
+enum { FREQ_DNW2         = IN865_RX2 };
+enum { DR_DNW2           = DR_SF10 };  // SF10BW125 for RX2
+enum { CHNL_BCN          = 0 };
+enum { DR_BCN            = DR_SF9 };
+enum { AIRTIME_BCN       = 144384 };  // similar to EU
+
+enum {
+    OFF_BCN_NETID    = 0,
+    OFF_BCN_TIME     = 3,
+    OFF_BCN_CRC1     = 7,
+    OFF_BCN_INFO     = 8,
+    OFF_BCN_LAT      = 9,
+    OFF_BCN_LON      = 12,
+    OFF_BCN_CRC2     = 15,
+    LEN_BCN          = 17
+};
+
 #endif // ===================================================
 
 enum {

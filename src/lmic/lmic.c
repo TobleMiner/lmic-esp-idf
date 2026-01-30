@@ -34,7 +34,7 @@
 #define BCN_GUARD_osticks      ms2osticks(BCN_GUARD_ms)
 #define BCN_WINDOW_osticks     ms2osticks(BCN_WINDOW_ms)
 #define AIRTIME_BCN_osticks    us2osticks(AIRTIME_BCN)
-#if defined(CFG_eu868)
+#if defined(CFG_eu868) || defined(CFG_in433)|| defined(CFG_in865)
 #define DNW2_SAFETY_ZONE       ms2osticks(3000)
 #endif
 #if defined(CFG_us915)
@@ -211,7 +211,7 @@ static void aes_sessKeys (u2_t devnonce, xref2cu1_t artnonce, xref2u1_t nwkkey, 
 // ================================================================================
 // BEG LORA
 
-#if defined(CFG_eu868) // ========================================
+#if defined(CFG_eu868) || defined(CFG_in433)|| defined(CFG_in865)// ========================================
 
 #define maxFrameLen(dr) ((dr)<=DR_SF9 ? TABLE_GET_U1(maxFrameLens, (dr)) : 0xFF)
 CONST_TABLE(u1_t, maxFrameLens) [] = { 64,64,64,123 };
@@ -366,7 +366,7 @@ static CONST_TABLE(u1_t, DRADJUST)[2+TXCONF_ATTEMPTS] = {
 // Times for half symbol per DR
 // Per DR table to minimize rounding errors
 static CONST_TABLE(ostime_t, DR2HSYM_osticks)[] = {
-#if defined(CFG_eu868)
+#if defined(CFG_eu868) || defined(CFG_in433)|| defined(CFG_in865)
 #define dr2hsym(dr) (TABLE_GET_OSTIME(DR2HSYM_osticks, (dr)))
     us2osticksRound(128<<7),  // DR_SF12
     us2osticksRound(128<<6),  // DR_SF11
@@ -529,7 +529,7 @@ void LMIC_setPingable (u1_t intvExp) {
 
 #endif // !DISABLE_PING
 
-#if defined(CFG_eu868)
+#if defined(CFG_eu868) || defined(CFG_in433)|| defined(CFG_in865)
 // ================================================================================
 //
 // BEG: EU868 related stuff
@@ -1407,7 +1407,7 @@ static void txDone (ostime_t delay, osjobcb_t func) {
     // LMIC.rxsyms carries the TX datarate (can be != LMIC.datarate [confirm retries etc.])
     // Setup receive - LMIC.rxtime is preloaded with 1.5 symbols offset to tune
     // into the middle of the 8 symbols preamble.
-#if defined(CFG_eu868)
+#if defined(CFG_eu868) || defined(CFG_in433)|| defined(CFG_in865)
     if( /* TX datarate */LMIC.rxsyms == DR_FSK ) {
         LMIC.rxtime = LMIC.txend + delay - PRERX_FSK*us2osticksRound(160);
         LMIC.rxsyms = RXLEN_FSK;
@@ -1487,7 +1487,7 @@ static bit_t processJoinAccept (void) {
     LMIC.devaddr = addr;
     LMIC.netid = os_rlsbf4(&LMIC.frame[OFF_JA_NETID]) & 0xFFFFFF;
 
-#if defined(CFG_eu868)
+#if defined(CFG_eu868) || defined(CFG_in433)|| defined(CFG_in865)
     initDefaultChannels(0);
 #endif
     if( dlen > LEN_JA ) {
@@ -2346,7 +2346,7 @@ void LMIC_setSession (u4_t netid, devaddr_t devaddr, xref2u1_t nwkKey, xref2u1_t
     if( artKey != (xref2u1_t)0 )
         os_copyMem(LMIC.artKey, artKey, 16);
 
-#if defined(CFG_eu868)
+#if defined(CFG_eu868) || defined(CFG_in433)|| defined(CFG_in865)
     initDefaultChannels(0);
 #endif
 
